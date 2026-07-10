@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="__THEME__">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Better Terminal</title>
+    <link rel="stylesheet" href="static/xterm.css" />
+    <link rel="stylesheet" href="static/app.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="toolbar" aria-label="Terminal tools">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">&gt;_</span>
+          <span class="brand-name">Better Terminal</span>
+          <span id="connection" class="connection" data-state="connecting">
+            <span class="connection-dot"></span>
+            <span class="connection-label">Connecting</span>
+          </span>
+        </div>
+        <div class="actions">
+          <button id="copy" type="button" title="Copy selection (Ctrl+Shift+C)">
+            <span aria-hidden="true">⧉</span><span>Copy</span>
+          </button>
+          <button id="paste" type="button" title="Paste clipboard (Ctrl+Shift+V)">
+            <span aria-hidden="true">▣</span><span>Paste</span>
+          </button>
+          <button id="select-all" type="button" title="Select and copy all output (Ctrl+Shift+A)">
+            <span aria-hidden="true">☷</span><span>Select &amp; Copy All</span>
+          </button>
+          <button id="clear" class="quiet" type="button" title="Clear visible terminal (Ctrl+L)">
+            <span aria-hidden="true">⌫</span><span>Clear</span>
+          </button>
+        </div>
+      </header>
+
+      <section id="terminal-wrap" aria-label="Terminal">
+        <div id="terminal"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="static/xterm.js"></script>
+    <script src="static/addon-fit.js"></script>
+    <script src="static/addon-web-links.js"></script>
+    <script>window.BETTER_TERMINAL_FONT_SIZE = __FONT_SIZE__;</script>
+    <script src="static/app.js"></script>
+  </body>
+</html>
+

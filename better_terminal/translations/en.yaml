@@ -1,0 +1,7 @@
+configuration:
+  theme:
+    name: Theme
+    description: Follow the device theme or force a dark or light terminal.
+  font_size:
+    name: Font size
+    description: Terminal text size in pixels.
