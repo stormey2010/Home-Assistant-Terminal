@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Bundled the Home Assistant CLI binaries so installation does not need GitHub DNS during the Docker build.
+
 ## 1.0.1
 
 - Renamed the app to Terminal and simplified its description.

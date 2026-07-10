@@ -14,7 +14,9 @@ $requiredFiles = @(
     'terminal/app/static/xterm.js',
     'terminal/app/static/xterm.css',
     'terminal/app/static/addon-fit.js',
-    'terminal/app/static/addon-web-links.js'
+    'terminal/app/static/addon-web-links.js',
+    'terminal/bin/ha_aarch64',
+    'terminal/bin/ha_amd64'
 )
 
 foreach ($file in $requiredFiles) {

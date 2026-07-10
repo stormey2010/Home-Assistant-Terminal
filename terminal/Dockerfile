@@ -3,7 +3,6 @@ FROM alpine:3.22
 ARG BUILD_ARCH
 ARG BUILD_VERSION
 ARG TARGETARCH
-ARG CLI_VERSION=5.2.0
 
 LABEL \
     io.hass.name="Terminal" \
@@ -23,15 +22,15 @@ RUN apk add --no-cache \
     py3-aiohttp \
     vim
 
+COPY bin /tmp/ha-cli
+
 RUN case "${TARGETARCH}" in \
         amd64) cli_arch="amd64" ;; \
         arm64) cli_arch="aarch64" ;; \
         *) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac \
-    && curl -fsSL \
-        "https://github.com/home-assistant/cli/releases/download/${CLI_VERSION}/ha_${cli_arch}" \
-        -o /usr/local/bin/ha \
-    && chmod a+x /usr/local/bin/ha \
+    && install -m 0755 "/tmp/ha-cli/ha_${cli_arch}" /usr/local/bin/ha \
+    && rm -rf /tmp/ha-cli \
     && /usr/local/bin/ha help >/dev/null
 
 WORKDIR /app
