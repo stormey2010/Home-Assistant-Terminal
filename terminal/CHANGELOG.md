@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3
+
+- Made large pastes reliable with ordered, rate-limited input chunks.
+- Made Clear reset the full local terminal buffer and cancel queued paste data.
+- Cleaned up the mobile toolbar so every action stays visible.
+
 ## 1.0.2
 
 - Bundled the Home Assistant CLI binaries so installation does not need GitHub DNS during the Docker build.

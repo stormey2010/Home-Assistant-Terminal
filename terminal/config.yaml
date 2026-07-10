@@ -1,5 +1,5 @@
 name: Terminal
-version: "1.0.2"
+version: "1.0.3"
 slug: terminal
 description: A simple terminal for Home Assistant.
 url: https://github.com/stormey2010/Home-Assistant-Terminal

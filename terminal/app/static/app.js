@@ -63,7 +63,7 @@
     cursorBlink: true,
     cursorStyle: "bar",
     fontFamily: '"Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace',
-    fontSize: window.BETTER_TERMINAL_FONT_SIZE || 15,
+    fontSize: window.TERMINAL_FONT_SIZE || 15,
     fontWeight: "400",
     fontWeightBold: "650",
     letterSpacing: 0,
@@ -81,7 +81,17 @@
   let toastTimer;
   let reconnectTimer;
   let copyTimer;
+  let inputDrainActive = false;
+  let inputGeneration = 0;
+  const inputQueue = [];
+  const inputIdleWaiters = [];
   const decoder = new TextDecoder();
+  const pasteButton = document.getElementById("paste");
+  const inputChunkSize = 2048;
+
+  function delay(milliseconds) {
+    return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+  }
 
   function showToast(message) {
     window.clearTimeout(toastTimer);
@@ -106,7 +116,67 @@
   function send(payload) {
     if (socket && socket.readyState === WebSocket.OPEN) {
       socket.send(JSON.stringify(payload));
+      return true;
     }
+    return false;
+  }
+
+  function splitInput(data) {
+    const chunks = [];
+    let start = 0;
+    while (start < data.length) {
+      let end = Math.min(start + inputChunkSize, data.length);
+      const lastCode = data.charCodeAt(end - 1);
+      if (end < data.length && lastCode >= 0xd800 && lastCode <= 0xdbff) end -= 1;
+      chunks.push(data.slice(start, end));
+      start = end;
+    }
+    return chunks;
+  }
+
+  function settleInputIdle() {
+    if (inputQueue.length || inputDrainActive) return;
+    inputIdleWaiters.splice(0).forEach((resolve) => resolve());
+  }
+
+  function waitForInputIdle() {
+    if (!inputQueue.length && !inputDrainActive) return Promise.resolve();
+    return new Promise((resolve) => inputIdleWaiters.push(resolve));
+  }
+
+  async function drainInputQueue() {
+    if (inputDrainActive) return;
+    inputDrainActive = true;
+    while (inputQueue.length) {
+      if (!socket || socket.readyState !== WebSocket.OPEN) {
+        await delay(100);
+        continue;
+      }
+      const item = inputQueue.shift();
+      if (item.generation !== inputGeneration) continue;
+      send({ type: "input", data: item.data });
+      if (inputQueue.length) await delay(3);
+    }
+    inputDrainActive = false;
+    settleInputIdle();
+  }
+
+  function enqueueInput(data) {
+    if (!data) return;
+    splitInput(data).forEach((chunk) => inputQueue.push({ data: chunk, generation: inputGeneration }));
+    void drainInputQueue();
+  }
+
+  function cancelPendingInput() {
+    inputGeneration += 1;
+    inputQueue.length = 0;
+  }
+
+  function formatSize(text) {
+    const bytes = new TextEncoder().encode(text).length;
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }
 
   function resize() {
@@ -163,17 +233,24 @@
   }
 
   async function pasteClipboard() {
+    if (pasteButton.disabled) return;
+    pasteButton.disabled = true;
     try {
       const text = await navigator.clipboard.readText();
       if (!text) {
         showToast("Clipboard is empty");
         return;
       }
+      const pasteGeneration = inputGeneration;
+      showToast(`Pasting ${formatSize(text)}...`);
       terminal.paste(text);
       terminal.focus();
-      showToast("Pasted");
+      await waitForInputIdle();
+      if (pasteGeneration === inputGeneration) showToast(`Pasted ${formatSize(text)}`);
     } catch (_error) {
       showToast("Clipboard blocked — try Ctrl+Shift+V");
+    } finally {
+      pasteButton.disabled = false;
     }
   }
 
@@ -187,7 +264,7 @@
     terminal.focus();
   }
 
-  terminal.onData((data) => send({ type: "input", data }));
+  terminal.onData(enqueueInput);
   terminal.onResize(({ cols, rows }) => send({ type: "resize", cols, rows }));
   terminal.onSelectionChange(() => {
     window.clearTimeout(copyTimer);
@@ -215,8 +292,12 @@
   document.getElementById("paste").addEventListener("click", pasteClipboard);
   document.getElementById("select-all").addEventListener("click", selectAndCopyAll);
   document.getElementById("clear").addEventListener("click", () => {
+    cancelPendingInput();
+    terminal.clearSelection();
+    terminal.reset();
     terminal.clear();
     terminal.focus();
+    window.requestAnimationFrame(resize);
     showToast("Terminal cleared");
   });
 
@@ -229,4 +310,3 @@
 
   connect();
 })();
-

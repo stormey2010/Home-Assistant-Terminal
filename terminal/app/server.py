@@ -97,10 +97,20 @@ class TerminalSession:
     async def input(self, data: str) -> None:
         if self.master_fd is None:
             return
-        encoded = data.encode("utf-8", errors="replace")
+        pending = memoryview(data.encode("utf-8", errors="replace"))
         async with self.write_lock:
-            with contextlib.suppress(OSError):
-                os.write(self.master_fd, encoded)
+            while pending and self.master_fd is not None:
+                try:
+                    written = os.write(self.master_fd, pending)
+                except BlockingIOError:
+                    await asyncio.sleep(0.004)
+                    continue
+                except OSError:
+                    break
+                if written <= 0:
+                    await asyncio.sleep(0.004)
+                    continue
+                pending = pending[written:]
 
     def resize(self, columns: int, rows: int) -> None:
         if self.master_fd is None:
