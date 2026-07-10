@@ -1,8 +1,8 @@
-name: Better Terminal
-version: "1.0.0"
-slug: better_terminal
-description: A clean Home Assistant terminal with easy copy, paste, and select-all controls.
-url: https://github.com/your-name/better-home-assistant-terminal
+name: Terminal
+version: "1.0.1"
+slug: terminal
+description: A simple terminal for Home Assistant.
+url: https://github.com/stormey2010/Home-Assistant-Terminal
 arch:
   - amd64
   - aarch64
@@ -13,7 +13,7 @@ ingress: true
 ingress_port: 8099
 watchdog: http://[HOST]:[PORT:8099]/
 panel_icon: mdi:console-line
-panel_title: Better Terminal
+panel_title: Terminal
 panel_admin: true
 homeassistant_api: true
 hassio_api: true

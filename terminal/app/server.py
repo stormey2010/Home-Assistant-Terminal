@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small HTTP/WebSocket PTY server for Better Terminal."""
+"""Small HTTP/WebSocket PTY server for Terminal."""
 
 from __future__ import annotations
 
@@ -176,4 +176,3 @@ def create_app() -> web.Application:
 
 if __name__ == "__main__":
     web.run_app(create_app(), host="0.0.0.0", port=PORT, access_log=None)
-

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Renamed the app to Terminal and simplified its description.
+- Removed the `ghcr.io` and Node build dependencies.
+- Bundled the terminal browser assets directly in the app.
+
 ## 1.0.0
 
 - Initial release.

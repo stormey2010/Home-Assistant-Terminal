@@ -1,6 +1,6 @@
-# Better Home Assistant Terminal
+# Terminal
 
-A small, polished Home Assistant app (formerly called an add-on) focused on painless copy and paste.
+A simple Home Assistant terminal with easy copy and paste.
 
 ## Highlights
 
@@ -17,10 +17,10 @@ A small, polished Home Assistant app (formerly called an add-on) focused on pain
 
 This method is best while developing:
 
-1. Copy the `better_terminal` folder into `/addons/better_terminal` on the Home Assistant machine. Use the Samba share app, Studio Code Server app, or an SSH/SFTP connection.
+1. Copy the `terminal` folder into `/addons/terminal` on the Home Assistant machine. Use the Samba share app, Studio Code Server app, or an SSH/SFTP connection.
 2. In Home Assistant, open **Settings > Apps** (older versions call this **Add-ons**).
 3. Open the app store menu and choose **Check for updates** or **Reload**.
-4. Find **Better Terminal** under **Local apps**, then choose **Install**.
+4. Find **Terminal** under **Local apps**, then choose **Install**.
 5. Start it and enable **Start on boot**, **Watchdog**, and **Show in sidebar**.
 
 If the local app does not appear, enable **Advanced mode** in your Home Assistant profile and reload the app store.
@@ -33,7 +33,7 @@ To install this on another Home Assistant system without manually copying files:
 2. Change the placeholder URL in `repository.yaml` to the real GitHub URL.
 3. In Home Assistant, open **Settings > Apps > App store**.
 4. Open the top-right menu, select **Repositories**, paste the GitHub repository URL, and save.
-5. Install **Better Terminal**, start it, and enable **Show in sidebar**.
+5. Install **Terminal**, start it, and enable **Show in sidebar**.
 
 ## Clipboard behavior
 

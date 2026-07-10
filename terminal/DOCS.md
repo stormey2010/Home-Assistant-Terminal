@@ -1,12 +1,12 @@
-# Better Terminal
+# Terminal
 
-Better Terminal gives you a simple Bash terminal in the Home Assistant sidebar with clipboard controls that work well on desktop and mobile.
+Terminal gives you a simple Bash terminal in the Home Assistant sidebar with clipboard controls that work well on desktop and mobile.
 
 ## First start
 
 1. Start the app.
 2. Enable **Show in sidebar** on the app's Info page.
-3. Open **Better Terminal** from the sidebar.
+3. Open **Terminal** from the sidebar.
 
 Every browser tab starts a separate shell in `/config`.
 
@@ -14,7 +14,7 @@ The official Home Assistant CLI is included. Useful commands include `ha help`, 
 
 ## Copy and paste
 
-- Drag over text to select it. Better Terminal immediately tries to copy the selection.
+- Drag over text to select it. Terminal immediately tries to copy the selection.
 - Click **Copy** to copy the current selection.
 - Click **Paste** to insert clipboard text at the cursor.
 - Click **Select & Copy All** to copy the terminal's visible output and scrollback.
@@ -43,4 +43,4 @@ Restart the app after changing an option.
 
 ## Limits
 
-This shell is inside the Better Terminal container. It is not a shell on the Home Assistant host and does not expose Docker. This is intentional for safety.
+This shell is inside the Terminal container. It is not a shell on the Home Assistant host and does not expose Docker. This is intentional for safety.
